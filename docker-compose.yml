@@ -1,0 +1,11 @@
+services:
+  labirinth:
+    image: ${IMAGE_REF:-docker.io/andpra70/labirinth:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: labirinth
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      APP_PORT: ${HOST_PORT:-8080}
